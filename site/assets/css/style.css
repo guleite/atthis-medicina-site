@@ -1013,6 +1013,7 @@ body.booking-open { overflow: hidden; }
 .hero-full__photo { position: absolute; inset: 0; z-index: -3; display: block; }
 .hero-full__photo img { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 49% 100%; animation: figureIn 1.8s var(--ease-out) backwards; }
 @keyframes figureIn { from { transform: scale(1.035); } }
+.hero-full::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(max(50vw, 560px) 56vh at 0 0, rgba(247, 243, 236, .94), rgba(246, 241, 233, .8) 36%, rgba(243, 237, 228, .36) 66%, rgba(240, 234, 224, 0)); }
 .hero-full__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: none; }
 .hero-full__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; padding-bottom: clamp(36px, 7svh, 84px); padding-top: 150px; }
 .hero-full__title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3.1rem, min(5.7vw, 12svh), 7.2rem); line-height: .96; letter-spacing: -.014em; color: var(--ink); }
@@ -1032,7 +1033,7 @@ body.booking-open { overflow: hidden; }
 .hero-full .fade-up { opacity: 1; transform: none; animation: heroRise 1.2s var(--ease-out) backwards; animation-delay: calc(.2s + var(--d, 0) * .1s); }
 @keyframes heroRise { from { transform: translateY(26px); } }
 
-/* cabeçalho sobre a foto: logo em tom escuro */
+/* cabeçalho sobre a foto: logo em tom escuro (o canto da foto é clareado em .hero-full::before para ele aparecer) */
 .brand { position: relative; }
 .brand__hero { position: absolute; inset: 0; opacity: 0; }
 .brand img { transition: height .5s var(--ease), opacity .4s var(--ease); }
@@ -1064,6 +1065,7 @@ body.booking-open { overflow: hidden; }
   /* --w = largura da imagem inteira; o arquivo do celular é o miolo (56%) dela */
   .hero-full { --w: min(253vw, 1480px); min-height: 100svh; }
   .hero-full__photo img { inset: 0 auto auto 50%; width: calc(var(--w) * .56); min-width: 100%; height: auto; aspect-ratio: 1613 / 1835; translate: -53.8% 0; object-position: 50% 0; }
+  .hero-full::before { background: radial-gradient(min(100vw, 660px) 260px at 0 0, rgba(247, 243, 236, .9), rgba(246, 241, 233, .68) 42%, rgba(243, 237, 228, .24) 74%, rgba(240, 234, 224, 0)); }
   .hero-full__shade {
     display: block;
     background: linear-gradient(180deg, rgba(222, 215, 204, 0) calc(var(--w) * .395), rgba(222, 215, 204, .84) calc(var(--w) * .465), rgba(222, 215, 204, .97) calc(var(--w) * .52), #ded7cc calc(var(--w) * .56));
