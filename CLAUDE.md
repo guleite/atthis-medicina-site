@@ -10,7 +10,7 @@ Antes de qualquer entrega, seguir TODAS as regras abaixo.
 - Conceito (material de identidade): clínica de envelhecimento saudável e ativo, cuidado contínuo e gestão personalizada da saúde. Sensações: serenidade, confiança, acolhimento, sofisticação discreta ("luxo simples").
 - Programa existente: **Programa de acompanhamento Vida Atthis** — "Seu plano de 6 meses para saúde integral". Detalhes (etapas, o que inclui) ainda não recebidos.
 - Frase assinada pela Dra.: *"Toda grande transformação começa com uma pequena decisão."*
-- Endereço: SEPS 712/912, Ed. Via Brasil, Sala 313 — Asa Sul, Brasília-DF, CEP 70360-510.
+- Endereço (atualizado pelo usuário em 2026-12-01): SEPS 709/909, Centro Médico Júlio Adnet, Bloco A, Sala 308 — Asa Sul, Brasília-DF. CEP do novo endereço a confirmar. Não usar mais o antigo (SEPS 712/912, Ed. Via Brasil).
 - WhatsApp/agendamento: (61) 99283-1370 — https://wa.me/5561992831370
 - Instagram: @aclair.dallagranna
 - Site atual (só referência de textos): https://aclairdallagranna.com.br/

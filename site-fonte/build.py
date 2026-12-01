@@ -25,10 +25,10 @@ REG = "CRM-DF 18142 · RQE 15614 · RQE 20140"
 CNPJ = "ATHIS MEDICINA LTDA · CNPJ 42.398.786/0001-97"
 WA_NUM = "5561992831370"
 WA_TXT = "(61) 99283-1370"
-ADDRESS_1 = "SEPS 712/912, Ed. Via Brasil, Sala 313"
-ADDRESS_2 = "Asa Sul, Brasília-DF · CEP 70360-510"
-MAPS_DIR = "https://www.google.com/maps/dir/?api=1&destination=SEPS+712+912+Ed+Via+Brasil+Sala+313+Asa+Sul+Brasilia+DF"
-MAPS_EMBED = "https://www.google.com/maps?q=SEPS+712%2F912+Ed.+Via+Brasil+Asa+Sul+Bras%C3%ADlia+DF&output=embed"
+ADDRESS_1 = "SEPS 709/909, Centro Médico Júlio Adnet, Bloco A, Sala 308"
+ADDRESS_2 = "Asa Sul, Brasília-DF"  # CEP do novo endereço: confirmar com a cliente
+MAPS_DIR = "https://www.google.com/maps/dir/?api=1&destination=Centro+M%C3%A9dico+J%C3%BAlio+Adnet+SEPS+709%2F909+Asa+Sul+Bras%C3%ADlia+DF"
+MAPS_EMBED = "https://www.google.com/maps?q=Centro+M%C3%A9dico+J%C3%BAlio+Adnet+SEPS+709%2F909+Asa+Sul+Bras%C3%ADlia+DF&output=embed"
 INSTAGRAM = "https://www.instagram.com/aclair.dallagranna/"
 INSTA_HANDLE = "@aclair.dallagranna"
 
@@ -1381,8 +1381,8 @@ JSONLD = {
     "name": "Atthis — Gestão personalizada da saúde",
     "slogan": "Cuidar hoje transforma o amanhã",
     "telephone": "+55 61 99283-1370",
-    "address": {"@type": "PostalAddress", "streetAddress": "SEPS 712/912, Ed. Via Brasil, Sala 313", "addressLocality": "Brasília",
-                "addressRegion": "DF", "postalCode": "70360-510", "addressCountry": "BR"},
+    "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_1, "addressLocality": "Brasília",
+                "addressRegion": "DF", "addressCountry": "BR"},
     "medicalSpecialty": ["PrimaryCare", "PreventiveMedicine"],
     "employee": {"@type": "Physician", "name": "Dra. Aclair Dallagranna", "description": "Médica de Família e Comunidade · CRM-DF 18142 · RQE 15614 · RQE 20140"},
     "sameAs": [INSTAGRAM],
