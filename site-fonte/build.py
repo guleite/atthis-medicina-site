@@ -638,7 +638,7 @@ def page(path, title, desc, body, active="", jsonld=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/style.css?v=20261201i">
+<link rel="stylesheet" href="{r}assets/css/style.css?v=20261201l">
 <script>(function(h){{h.classList.add('js-loading');try{{if(sessionStorage.getItem('atthis-v'))h.classList.add('is-return')}}catch(e){{}}setTimeout(function(){{h.classList.remove('js-loading')}},6000)}})(document.documentElement);</script>
 {ld}
 </head>
@@ -672,7 +672,7 @@ def page(path, title, desc, body, active="", jsonld=None):
 # ------------------------------------------------------------------ blocos reutilizáveis
 def cta_block(r, title="Sua saúde merece <em>tempo, escuta e continuidade.</em>"):
     return f'''
-<section class="section" style="padding-bottom:0">
+<section class="section">
   <div class="container">
     <div class="cta texture" data-reveal>
       <img class="cta__dragonfly" src="{r}assets/img/libelula.png" alt="">
@@ -1136,7 +1136,7 @@ def spec_page(s):
     <div data-reveal>{faq_html(s["faq"])}</div>
   </div>
 </section>
-<section class="section" style="padding-bottom:0">
+<section class="section">
   <div class="container">
     <p class="eyebrow" data-reveal>Outras áreas de atuação</p>
     <div class="related" data-stagger>{rel}</div>
