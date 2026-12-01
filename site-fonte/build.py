@@ -563,7 +563,7 @@ def header(r, active):
     return f'''
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="{r}index.html" aria-label="{BRAND}, página inicial"><img src="{r}assets/img/logo-atthis-completo.svg" alt="{BRAND}: Gestão personalizada da saúde. Cuidar hoje transforma o amanhã." width="562" height="280"></a>
+    <a class="brand" href="{r}index.html" aria-label="{BRAND}, página inicial"><img src="{r}assets/img/logo-atthis-completo.svg" alt="{BRAND}: Gestão personalizada da saúde. Cuidar hoje transforma o amanhã." width="562" height="280">{'<img class="brand__hero" src="' + r + 'assets/img/logo-atthis-completo-escuro.svg" alt="" width="562" height="280">' if active == "index.html" else ""}</a>
     <nav class="nav" aria-label="Principal">{"".join(links)}</nav>
     <div class="header-cta">
       {agendar(label='Agendar<span class="txt-long"> consulta</span>')}
@@ -638,11 +638,11 @@ def page(path, title, desc, body, active="", jsonld=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/style.css?v=20261128">
+<link rel="stylesheet" href="{r}assets/css/style.css?v=20261201e">
 <script>(function(h){{h.classList.add('js-loading');try{{if(sessionStorage.getItem('atthis-v'))h.classList.add('is-return')}}catch(e){{}}setTimeout(function(){{h.classList.remove('js-loading')}},6000)}})(document.documentElement);</script>
 {ld}
 </head>
-<body>
+<body{' class="has-photo-hero"' if path == "index.html" else ""}>
 <div class="loader" aria-hidden="true">
   <div class="loader__layer loader__layer--sage"></div>
   <div class="loader__layer loader__layer--main texture">
@@ -780,28 +780,27 @@ def home(r):
     posts = "".join(post_card(p, r) for p in POSTS[:3])
 
     return f'''
-<section class="hero">
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <p class="eyebrow fade-up" style="--d:0">{TITULO} · Brasília</p>
-      <h1 class="display">
+<section class="hero-full">
+  <picture class="hero-full__photo">
+    <source media="(max-width: 920px)" srcset="{r}assets/img/dra/dra-hero-m.webp?v=3" width="1613" height="1835">
+    <img src="{r}assets/img/dra/dra-hero.webp?v=3" width="5080" height="1835" alt="{DRA}, {TITULO}, sorrindo, de jaleco branco" fetchpriority="high" decoding="sync">
+  </picture>
+  <div class="hero-full__shade"></div>
+  <div class="container hero-full__grid">
+    <div class="hero-full__text">
+      <h1 class="hero-full__title">
         <span class="line-reveal"><span style="--d:0">Cuidar hoje</span></span>
-        <span class="line-reveal"><span style="--d:1"><em>transforma</em></span></span>
-        <span class="line-reveal"><span style="--d:2">o amanhã.</span></span>
+        <span class="line-reveal"><span style="--d:1">transforma</span></span>
+        <span class="line-reveal"><span style="--d:2">o amanhã</span></span>
       </h1>
-      <p class="lead fade-up" style="--d:3">Acompanhamento médico contínuo e personalizado para você viver com saúde, autonomia e qualidade de vida, hoje e nos próximos anos.</p>
-      <div class="btn-row fade-up" style="--d:4">{agendar()}{btn("Conheça a Dra. Aclair", f"{r}sobre.html", "ghost")}</div>
-      <ul class="hero__facts fade-up" style="--d:5">
-        <li>{ic("pin")}Presencial na Asa Sul</li>
-        <li>{ic("video")}Telemedicina</li>
-        <li>{ic("clock")}Consultas de cerca de 60 min</li>
-      </ul>
+      <p class="hero-full__lead fade-up" style="--d:3">Acompanhamento médico contínuo e personalizado para você viver com saúde, autonomia e qualidade de vida.</p>
+      <div class="hero-full__actions fade-up" style="--d:4">{agendar()}<a class="hero-full__link" href="{r}sobre.html">Conheça a Dra. Aclair</a></div>
     </div>
-    <div class="hero__media fade-up" style="--d:2">
-      <img class="hero__dragonfly" src="{r}assets/img/libelula.png" alt="">
-      <div class="hero-photo">{pic("dra_retrato", "Dra. Aclair Dallagranna, Médica de Família e Comunidade", eager=True, pos="50% 18%")}</div>
-      <div class="chip chip--a float"><span class="chip__ic"><img src="{r}assets/img/libelula-claro.png" alt=""></span><div><strong>{DRA}</strong><small>{TITULO}</small></div></div>
-      <div class="chip chip--b float float--b"><span class="chip__dot"></span><div><strong>Médica desde 2010</strong><small>Cuidado contínuo e individualizado</small></div></div>
+    <div class="hero-full__id fade-up" style="--d:5">
+      <p class="hero-full__name">{DRA}</p>
+      <p>{TITULO}</p>
+      <p class="hero-full__reg">CRM-DF 18142<span class="sep">, </span><br>RQE 15614 e RQE 20140</p>
+      <p class="hero-full__place">Asa Sul, Brasília, e por telemedicina</p>
     </div>
   </div>
 </section>
@@ -838,7 +837,7 @@ def home(r):
     <div>
       <p class="eyebrow" data-reveal>A médica</p>
       <h2 class="title" data-reveal>Dra. Aclair <em>Dallagranna</em></h2>
-      <p class="lead" data-reveal style="margin-top:26px">Médica de Família e Comunidade desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável.</p>
+      <p class="lead" data-reveal style="margin-top:26px">Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável.</p>
       <p data-reveal>Seu trabalho é acompanhar pessoas ao longo do tempo: entender a história de cada paciente, prevenir doenças, cuidar das condições crônicas e construir hábitos que façam sentido para a vida real.</p>
       <ul class="creds" data-stagger>
         <li>{ic("check")}Residência em Medicina de Família e Comunidade</li>
@@ -925,7 +924,7 @@ def sobre(r):
       <nav class="crumbs fade-up"><a href="{r}index.html">Início</a><span>/</span>A médica</nav>
       <p class="eyebrow fade-up" style="--d:0">A médica</p>
       <h1 class="display"><span class="line-reveal"><span>Dra. Aclair</span></span><span class="line-reveal"><span style="--d:1"><em>Dallagranna</em></span></span></h1>
-      <p class="lead fade-up" style="--d:2">Médica de Família e Comunidade desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável. Atende em Brasília e por telemedicina.</p>
+      <p class="lead fade-up" style="--d:2">Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável. Atende em Brasília e por telemedicina.</p>
       <div class="btn-row fade-up" style="--d:3;margin-top:36px">{agendar()}</div>
       <p class="reg fade-up" style="--d:4;margin-top:22px">{REG}</p>
     </div>
@@ -1391,7 +1390,7 @@ JSONLD = {
 
 if __name__ == "__main__":
     page("index.html", "Início", "Medicina de Família e Comunidade em Brasília: cuidado contínuo, preventivo e individualizado com a Dra. Aclair Dallagranna. Presencial na Asa Sul ou por telemedicina.", home, "index.html", JSONLD)
-    page("sobre.html", "A médica", "Conheça a Dra. Aclair Dallagranna, Médica de Família e Comunidade desde 2010, com formação em envelhecimento saudável e emagrecimento seguro e responsável.", sobre, "sobre.html")
+    page("sobre.html", "A médica", "Conheça a Dra. Aclair Dallagranna, Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e emagrecimento seguro e responsável.", sobre, "sobre.html")
     page("especialidades.html", "Especialidades", "Medicina de Família, Estilo de Vida, Longevidade, Emagrecimento Saudável, Saúde da Mulher e Medicina Preventiva em Brasília.", especialidades, "especialidades.html")
     for s in SPECS:
         page(f"especialidades/{s['slug']}.html", s["name"], s["short"], spec_page(s), "especialidades.html")

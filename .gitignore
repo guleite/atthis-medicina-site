@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 # Configurações locais do Claude
 .claude/settings.local.json
+
+# Arquivos de trabalho pesados (a arte final usada fica em fotos-dra/hero)
+*.psd
+/banner hero.jpg
