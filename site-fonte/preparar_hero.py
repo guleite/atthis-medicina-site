@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Prepara a arte do hero enviada pelo cliente (fotos-dra/hero/banner-hero-2880x1620.jpg).
+Prepara a arte do hero enviada pelo cliente (fotos-dra/hero/banner-hero-corrigido.jpg, gerada por corrigir_bordado.py).
 A arte entra inteira, sem corte e sem alteração: só o FUNDO é estendido
   - para cima (o menu não cobre o cabelo);
   - para os lados (a foto inteira cabe também em telas bem largas).
@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "site", "assets", "img", "dra")
-a = np.asarray(Image.open(os.path.join(ROOT, "fotos-dra", "hero", "banner-hero-2880x1620.jpg")).convert("RGB")).astype(np.float32)
+a = np.asarray(Image.open(os.path.join(ROOT, "fotos-dra", "hero", "banner-hero-corrigido.jpg")).convert("RGB")).astype(np.float32)
 h, w = a.shape[:2]
 PAD, SIDE = 215, 1100
 GLOW_X, GLOW_Y = 2059, 115                          # centro do clarão na arte

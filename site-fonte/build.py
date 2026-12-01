@@ -782,8 +782,8 @@ def home(r):
     return f'''
 <section class="hero-full">
   <picture class="hero-full__photo">
-    <source media="(max-width: 920px)" srcset="{r}assets/img/dra/dra-hero-m.webp?v=3" width="1613" height="1835">
-    <img src="{r}assets/img/dra/dra-hero.webp?v=3" width="5080" height="1835" alt="{DRA}, {TITULO}, sorrindo, de jaleco branco" fetchpriority="high" decoding="sync">
+    <source media="(max-width: 920px)" srcset="{r}assets/img/dra/dra-hero-m.webp?v=4" width="1613" height="1835">
+    <img src="{r}assets/img/dra/dra-hero.webp?v=4" width="5080" height="1835" alt="{DRA}, {TITULO}, sorrindo, de jaleco branco" fetchpriority="high" decoding="sync">
   </picture>
   <div class="hero-full__shade"></div>
   <div class="container hero-full__grid">
