@@ -21,7 +21,9 @@ R = ""  # prefixo relativo da página em construção (definido em page())
 BRAND = "Atthis"
 DRA = "Dra. Aclair Dallagranna"
 TITULO = "Médica de Família e Comunidade"
-REG = "CRM-DF 18142 · RQE 15614 · RQE 20140"
+TITULO_FULL = "Médica de Família e Comunidade e Acupunturista"
+REG = "CRM-DF 18142 · RQE 15614 (Medicina de Família e Comunidade) · RQE 20140 (Acupuntura)"
+REG_CURTO = "CRM-DF 18142 · RQE 15614 · RQE 20140"
 CNPJ = "ATHIS MEDICINA LTDA · CNPJ 42.398.786/0001-97"
 WA_NUM = "5561992831370"
 WA_TXT = "(61) 99283-1370"
@@ -37,6 +39,12 @@ INSTA_HANDLE = "@aclair.dallagranna"
 #  - demais = fotos gratuitas do Unsplash (provisórias, carregadas por link)
 IMG = {
     # Dra. Aclair — fotos reais
+    # sessão enviada em 08/12/2026 (pasta "fotos 08-12"; vieram pelo WhatsApp, 853x1280)
+    "dra_blusa": "local:dra/dra-blusa.jpg",
+    "dra_jaleco_retrato": "local:dra/dra-jaleco-retrato.jpg",
+    "dra_renda": "local:dra/dra-renda.jpg",
+    "dra_acupuntura": "local:dra/dra-acupuntura.jpg",
+    # LP antiga
     "dra_retrato": "local:dra/dra-retrato.jpg",
     "dra_consultorio": "local:dra/dra-consultorio.jpg",
     "dra_largo": "local:dra/dra-consultorio-largo.jpg",
@@ -120,6 +128,7 @@ P = {
     "lock": '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     "help": '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
     "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    "yinyang": '<circle cx="12" cy="12" r="10"/><path d="M12 2a5 5 0 0 1 0 10 5 5 0 0 0 0 10"/><circle cx="12" cy="7" r=".9"/><circle cx="12" cy="17" r=".9"/>',
 }
 WA_PATH = 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.5-5.26c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z'
 WA_SVG = f'<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{WA_PATH}"/></svg>'
@@ -156,56 +165,70 @@ def wa(msg="Olá! Gostaria de agendar uma consulta com a Dra. Aclair Dallagranna
 
 # ------------------------------------------------------------------ especialidades
 SPECS = [
+    # "bk" = como a área aparece no pré-agendamento (nome e descrição do cartão), quando difere da especialidade.
     dict(
-        slug="medicina-de-familia", name="Medicina de Família", icon="home",
+        slug="medicina-integral", name="Medicina Integral", icon="home",
+        bk=("Medicina de Família", "Cuida de você como um todo, ao longo do tempo, e resolve a maior parte das suas necessidades de saúde, da prevenção às doenças crônicas. Quando outros especialistas são necessários, coordena o cuidado e continua ao seu lado."),
         img="familia", pos="50% 35%",
-        short="Um médico de referência que acompanha você, e a sua família, ao longo do tempo.",
+        short="Medicina de Família com foco na Medicina do Estilo de Vida: cuidado contínuo, da prevenção às doenças crônicas.",
         title="Um médico que conhece <em>você e a sua história.</em>",
-        intro="A Medicina de Família e Comunidade é a especialidade do cuidado contínuo. Ela olha para a pessoa por inteiro, incluindo saúde física, emocional, rotina e contexto familiar, e acompanha cada fase da vida, coordenando o cuidado ao longo do tempo.",
-        tags=["Cuidado contínuo", "Saúde integral", "Doenças crônicas", "Coordenação do cuidado"],
+        intro="A Medicina Integral une a Medicina de Família e Comunidade, especialidade do cuidado contínuo, à Medicina do Estilo de Vida. Cuida de você como um todo, ao longo do tempo, e resolve a maior parte das suas necessidades de saúde, da prevenção às doenças crônicas, com os hábitos como base do tratamento. Quando outros especialistas são necessários, coordena o cuidado e continua ao seu lado.",
+        tags=["Medicina de Família", "Medicina do Estilo de Vida", "Doenças crônicas", "Coordenação do cuidado"],
         para=[
             ("Quem quer um médico de referência", "Alguém que conhece seu histórico e acompanha sua saúde de perto."),
-            ("Quem tem várias queixas ou condições", "Cuidado organizado e integrado, no lugar de consultas fragmentadas."),
-            ("Quem convive com doenças crônicas", "Acompanhamento de hipertensão, diabetes e outras condições ao longo do tempo."),
+            ("Quem usa muitos medicamentos", "Revisão do que você usa e coordenação do cuidado entre os especialistas."),
+            ("Quem convive com doenças crônicas", "Hipertensão, diabetes, obesidade, colesterol alto e gordura no fígado, acompanhados ao longo do tempo."),
             ("Famílias", "Atenção às diferentes fases da vida, com consultas individuais para cada pessoa."),
+        ],
+        pilares_titulo="Os pilares da <em>Medicina do Estilo de Vida.</em>",
+        pilares_lead="Hábitos baseados em evidências científicas para prevenir e controlar doenças crônicas, com mudanças possíveis e construídas com você.",
+        pilares=[
+            ("leaf", "Alimentação", "Comida de verdade, prazer à mesa e escolhas que cabem na sua rotina."),
+            ("pulse", "Atividade física", "Movimento adequado à sua condição, com atenção à força muscular, à disposição e ao coração."),
+            ("moon", "Sono", "Uma rotina de sono que favorece energia, humor e equilíbrio metabólico."),
+            ("brain", "Estresse e saúde mental", "Estratégias práticas para lidar com a sobrecarga, a ansiedade e o estresse do dia a dia."),
+            ("heart", "Relações saudáveis", "Vínculos, propósito e convivência como parte da saúde."),
+            ("shield", "Substâncias nocivas", "Redução do tabaco, do excesso de álcool e de outras substâncias que fazem mal."),
         ],
         como=[
             ("Escuta ampliada", "História de vida, rotina, contexto familiar e o que é importante para você."),
-            ("Avaliação integral", "Revisão de sintomas, exames, medicamentos e fatores de risco."),
-            ("Plano de cuidado", "Prioridades claras, metas realistas e prevenção adequada à sua idade e ao seu histórico."),
+            ("Avaliação integral", "Revisão de sintomas, exames, medicamentos, hábitos e fatores de risco."),
+            ("Plano de cuidado", "Prioridades claras, metas realistas e hábitos possíveis para a sua vida real."),
             ("Continuidade", "Retornos para acompanhar e ajustar o plano e, quando necessário, coordenar o cuidado com outros especialistas."),
         ],
         quote="Uma medicina que cuida da pessoa, não apenas da doença.",
         faq=["dif-mfc", "familia"],
     ),
     dict(
-        slug="medicina-do-estilo-de-vida", name="Medicina do Estilo de Vida", icon="leaf",
-        img="alongamento", pos="50% 40%",
-        short="Hábitos como base do cuidado para prevenir e controlar doenças crônicas.",
-        title="Hábitos são o cuidado <em>mais contínuo que existe.</em>",
-        intro="A Medicina do Estilo de Vida usa evidências científicas para orientar mudanças de hábitos que ajudam a prevenir e controlar doenças crônicas, como diabetes, hipertensão e obesidade. O foco está em mudanças possíveis e sustentáveis, construídas com você.",
-        tags=["Alimentação", "Atividade física", "Sono", "Manejo do estresse"],
-        pilares=[
-            ("leaf", "Alimentação", "Comida de verdade, prazer à mesa e escolhas que cabem na sua rotina."),
-            ("pulse", "Movimento", "Atividade física adequada à sua condição, para força, disposição e saúde do coração."),
-            ("moon", "Sono", "Uma rotina de sono que favorece energia, humor e equilíbrio metabólico."),
-            ("sun", "Manejo do estresse", "Estratégias práticas para lidar com a sobrecarga do dia a dia."),
-            ("heart", "Relações", "Vínculos, propósito e convivência como parte da saúde."),
-            ("shield", "Substâncias", "Redução do tabaco, do excesso de álcool e de outros fatores de risco."),
+        slug="acupuntura", name="Acupuntura Médica", icon="yinyang",
+        bk=("Acupuntura e Medicina Tradicional Chinesa", "Com diagnóstico antes do tratamento, como complemento no alívio da dor crônica e no cuidado integral."),
+        img="dra_acupuntura", pos="50% 22%", hero_portrait="50% 60%",
+        alt="Dra. Aclair Dallagranna no consultório, com o aparelho de eletroacupuntura sobre a mesa",
+        short="Feita por médica especialista, com o olhar da Medicina Tradicional Chinesa, no alívio da dor crônica e no cuidado integral.",
+        title="Acupuntura com <em>diagnóstico antes do tratamento.</em>",
+        intro="Acupuntura feita por médica especialista (RQE 20140), com o olhar da Medicina Tradicional Chinesa e diagnóstico antes do tratamento. É usada como complemento no alívio da dor crônica e no cuidado integral, sempre junto ao acompanhamento médico.",
+        tags=["Dor crônica", "Fibromialgia", "Medicina Tradicional Chinesa", "Cuidado integral"],
+        para=[
+            ("Quem convive com dor crônica", "Como complemento ao tratamento, para o alívio da dor e mais qualidade de vida."),
+            ("Pessoas com fibromialgia", "Cuidado integrado, com atenção ao sono, ao estresse e aos hábitos."),
+            ("Quem busca um cuidado integral", "A acupuntura somada ao acompanhamento médico e ao estilo de vida."),
+            ("Quem prefere ser tratado por médico", "Diagnóstico clínico antes de qualquer sessão, com segurança."),
         ],
         como=[
-            ("Diagnóstico da rotina", "Entendemos como você come, se movimenta, dorme e lida com o estresse."),
-            ("Prioridades possíveis", "Escolhemos juntos poucas mudanças, com maior impacto para a sua saúde."),
-            ("Metas realistas", "Passos pequenos e mensuráveis, respeitando seu ritmo e sua vida real."),
-            ("Acompanhamento", "Retornos para revisar o que funcionou, ajustar o plano e consolidar hábitos."),
+            ("Avaliação médica", "Consulta para entender a sua queixa, o seu histórico e os tratamentos em uso."),
+            ("Diagnóstico", "O olhar da medicina convencional e da Medicina Tradicional Chinesa, antes de indicar a acupuntura."),
+            ("Sessões", "Plano de sessões definido para você, como complemento ao seu tratamento."),
+            ("Reavaliação", "Acompanhamento da resposta e ajustes ao longo do tempo."),
         ],
-        quote="Viver mais é consequência. Viver bem é escolha, e começa com pequenas ações.",
-        faq=["atendimento", "primeira"],
+        notice="A acupuntura é um complemento ao tratamento e não substitui outras terapias indicadas. A resposta varia de pessoa para pessoa.",
+        quote="Cuidar da dor é cuidar da pessoa por inteiro.",
+        faq=["acupuntura", "primeira"],
     ),
     dict(
         slug="longevidade", name="Longevidade", icon="sun",
         img="casal", pos="50% 50%",
-        short="Qualidade de vida ao longo dos anos, com autonomia, disposição e independência.",
+        tech=True,
+        short="Viver mais anos com saúde, autonomia e qualidade de vida.",
         title="Viver mais é consequência. <em>Viver bem é escolha.</em>",
         intro="Longevidade, para nós, é qualidade de vida ao longo dos anos: preservar autonomia, disposição, memória e independência. Não se trata de prometer juventude, e sim de cuidar hoje da saúde que você quer ter amanhã.",
         tags=["Autonomia", "Funcionalidade", "Saúde cognitiva", "Prevenção"],
@@ -224,7 +247,7 @@ SPECS = [
             ("shield", "Prevenção", "Rastreamentos e vacinas no tempo certo."),
         ],
         como=[
-            ("Avaliação funcional e de risco", "Um retrato atual da sua saúde e dos fatores que mais pesam no seu futuro."),
+            ("Avaliação funcional e de risco", "Um retrato atual da sua saúde, com avaliação de força e bioimpedância, e dos fatores que mais pesam no seu futuro."),
             ("Plano de prevenção", "Prioridades definidas para a sua idade, o seu histórico e os seus objetivos."),
             ("Hábitos como tratamento", "Movimento, alimentação, sono e vínculos no centro do cuidado."),
             ("Acompanhamento ao longo do tempo", "Revisões periódicas para ajustar o plano a cada fase da vida."),
@@ -235,9 +258,10 @@ SPECS = [
     dict(
         slug="emagrecimento-saudavel", name="Emagrecimento Saudável", icon="scale",
         img="comida", pos="50% 50%",
-        short="Acompanhamento médico individualizado e ético, com foco em saúde metabólica.",
+        tech=True,
+        short="Acompanhamento médico individualizado e ético, com foco em saúde metabólica e prevenção de reganho de peso.",
         title="Emagrecer é recuperar <em>o equilíbrio do corpo e da mente.</em>",
-        intro="Um acompanhamento médico individualizado e ético para cuidar do peso com foco em saúde metabólica, composição corporal e hábitos sustentáveis. Sem dietas restritivas, sem fórmulas prontas e sem promessas rápidas.",
+        intro="Um acompanhamento médico individualizado e ético para cuidar do peso com foco em saúde metabólica, composição corporal, hábitos sustentáveis e prevenção de reganho de peso. Sem dietas restritivas, sem fórmulas prontas e sem promessas rápidas.",
         tags=["Saúde metabólica", "Composição corporal", "Hábitos sustentáveis", "Acompanhamento"],
         para=[
             ("Quem já tentou várias dietas", "E busca uma abordagem sustentável, sem restrições extremas."),
@@ -246,10 +270,10 @@ SPECS = [
             ("Quem passa por mudanças hormonais", "Como na meia-idade e na menopausa."),
         ],
         como=[
-            ("Avaliação completa", "Histórico, exames, sono, estresse, medicamentos e rotina."),
+            ("Avaliação completa", "Histórico, exames, sono, estresse, medicamentos e rotina, com avaliação de força e bioimpedância."),
             ("Metas realistas", "Definidas com você, respeitando seu ritmo e sua vida real."),
             ("Plano individualizado", "Alimentação, movimento e sono e, quando indicado, tratamento individualizado após avaliação médica."),
-            ("Acompanhamento contínuo", "Retornos para ajustar o plano e consolidar os novos hábitos."),
+            ("Acompanhamento contínuo", "Retornos para ajustar o plano, consolidar os novos hábitos e prevenir o reganho de peso."),
         ],
         notice="Cada pessoa responde de forma diferente. Não há promessa de perda de peso, prazo ou resultado garantido.",
         quote="Emagrecer é mais que perder peso: é recuperar o equilíbrio do corpo e da mente.",
@@ -263,7 +287,7 @@ SPECS = [
         intro="Acompanhamento médico individualizado para todas as etapas da vida da mulher, com escuta, informação de qualidade e decisões compartilhadas.",
         tags=["Contracepção", "Prevenção", "Meia-idade", "Menopausa"],
         pilares=[
-            ("calendar", "Contracepção e planejamento", "Orientação sobre métodos contraceptivos, incluindo o DIU."),
+            ("calendar", "Métodos contraceptivos", "Orientação completa e, quando indicado, colocação de implante contraceptivo (Implanon®) e de dispositivo intrauterino (DIU de cobre ou hormonal, como o Mirena®)."),
             ("shield", "Rastreamentos preventivos", "Exames de acordo com a idade e o histórico."),
             ("flower", "Climatério e menopausa", "Sintomas, sono, humor e qualidade de vida."),
             ("bone", "Saúde óssea e cardiovascular", "Prevenção na meia-idade e depois dela."),
@@ -282,7 +306,7 @@ SPECS = [
     dict(
         slug="medicina-preventiva", name="Medicina Preventiva", icon="shield",
         img="caminhada", pos="50% 50%",
-        short="Exames, rastreamentos e hábitos definidos para o seu momento de vida.",
+        short="Check-up individualizado: exames, rastreamentos e hábitos definidos para o seu momento de vida.",
         title="O melhor cuidado é <em>o que começa antes.</em>",
         intro="Prevenção personalizada: exames, rastreamentos e hábitos definidos de acordo com a sua idade, o seu histórico e os seus fatores de risco. Sem excesso de exames e sem deixar de lado o que é importante.",
         tags=["Check-up individualizado", "Rastreamentos", "Fatores de risco", "Vacinação do adulto"],
@@ -308,33 +332,40 @@ SPECS = [
 # ------------------------------------------------------------------ FAQ
 FAQ = {
     "atendimento": ("Como funciona o atendimento?",
-        "O atendimento pode ser presencial, no consultório na Asa Sul, em Brasília, ou por telemedicina. Na primeira consulta fazemos uma avaliação completa do seu histórico de saúde, dos seus hábitos de vida e dos seus objetivos. A partir dela, construímos juntos um plano de cuidado personalizado, com acompanhamento contínuo."),
+        "O atendimento pode ser presencial, no consultório na Asa Sul, em Brasília, domiciliar ou por telemedicina. Na primeira consulta fazemos uma avaliação completa do seu histórico de saúde, dos seus hábitos de vida e dos seus objetivos. A partir dela, construímos juntos um plano de cuidado personalizado, com acompanhamento contínuo."),
     "primeira": ("O que esperar da primeira consulta?",
         "Uma conversa sem pressa. Revisamos sua história, seus exames, sua rotina e o que é importante para você. O objetivo é entender o todo, e não apenas um sintoma isolado, para definir prioridades e próximos passos."),
     "duracao": ("Quanto tempo dura uma consulta?",
         "As consultas têm duração média de 60 minutos."),
     "exames": ("Preciso levar exames?",
         "Se tiver exames recentes, leve-os (ou envie antes da teleconsulta), junto com a lista de medicamentos e suplementos que você usa. Se for necessário, novos exames serão solicitados de forma individualizada."),
-    "tele": ("Como funciona a consulta por telemedicina?",
-        "No dia e horário marcados você recebe o link da videoconferência. Recomendamos um ambiente tranquilo, com boa conexão, e ter em mãos seus exames recentes e a lista de medicamentos em uso."),
-    "convenio": ("Atende por convênio?",
-        "Os atendimentos são particulares. Fornecemos recibo para que você solicite reembolso ao seu convênio, quando aplicável."),
+    "tele": ("Como funciona a consulta por telemedicina ou online?",
+        "Você faz o pré-agendamento pelo site e escolhe a telemedicina como formato. No dia e horário marcados, recebe o link da videochamada, que pode ser acessada pelo computador ou pelo celular. Recomendamos um lugar tranquilo e reservado, boa conexão de internet e, se possível, fones de ouvido. Tenha em mãos seus exames recentes e a lista de medicamentos em uso. Receitas, pedidos de exames e atestados são enviados com assinatura digital, válida em todo o Brasil."),
+    "convenio": ("Atende por plano de saúde?",
+        "Não. Os atendimentos são particulares, o que permite consultas mais longas e um acompanhamento personalizado. Fornecemos recibo para que você solicite reembolso ao seu plano de saúde, quando aplicável."),
+    # VALIDAR: política de pagamento e de cancelamento não informada pela clínica.
+    "pagamento": ("Eu preciso fazer o pagamento antes da consulta?",
+        "As condições e as formas de pagamento são informadas pela equipe no momento do agendamento, pelo WhatsApp, antes da confirmação do horário."),
+    "cancelamento": ("Como funciona o cancelamento da consulta?",
+        "Se precisar cancelar ou remarcar, avise a equipe pelo WhatsApp com a maior antecedência possível, para que o horário possa ser oferecido a outra pessoa. As condições de remarcação e de cancelamento são informadas no agendamento."),
+    "acupuntura": ("A acupuntura substitui o tratamento convencional?",
+        "Não. Na Atthis, a acupuntura é feita por médica especialista, com diagnóstico antes do tratamento, e entra como complemento: no alívio da dor crônica e no cuidado integral, junto com o acompanhamento médico e os hábitos de vida."),
     "familia": ("Pessoas da mesma família podem se consultar?",
         "Sim. As consultas são individuais, e o atendimento de mais de uma pessoa da família pode ser organizado no momento do agendamento."),
     "agendar": ("Como posso agendar?",
         "Pelo pré-agendamento do site: em poucos passos você conta o que procura, e a mensagem chega pronta no WhatsApp da equipe, que retorna para confirmar dia, horário e formato."),
     "dif-mfc": ("Qual a diferença entre médico de família e clínico geral?",
-        "A Medicina de Família e Comunidade é uma especialidade médica, com formação específica (residência ou especialização de dois anos), voltada ao cuidado contínuo da pessoa em todas as fases da vida, considerando também o contexto familiar e social. O médico de família acompanha você ao longo do tempo e coordena o cuidado, inclusive quando é preciso envolver outros especialistas."),
+        "A Medicina de Família e Comunidade é uma especialidade médica, com formação específica (residência ou especialização de dois anos), voltada ao cuidado contínuo da pessoa em todas as fases da vida, considerando também o contexto familiar e social. O médico de família acompanha você ao longo do tempo e coordena o cuidado, inclusive quando é preciso envolver outros especialistas.</p><p>Já o clínico geral (ou clínico médico) tem uma formação voltada ao cuidado do adulto, com foco hospitalar e ambulatorial na doença e mais profundidade em cada órgão e sistema, em geral para um cuidado mais pontual, centrado no tratamento de cada problema."),
     "vida": ("O que é o Programa Vida Atthis?",
-        "É o programa de acompanhamento da Atthis: um plano de 6 meses para saúde integral. As etapas são apresentadas na consulta, de acordo com as suas necessidades."),
+        "É o programa de acompanhamento da Atthis: um plano de 4, 6 ou 12 meses para saúde integral e Medicina do Estilo de Vida. As etapas são apresentadas na consulta, de acordo com as suas necessidades."),
     "emagrecimento": ("O acompanhamento para emagrecer usa medicamentos?",
-        "Cada caso é avaliado individualmente. Quando há indicação, o tratamento é definido após avaliação médica, sempre junto com mudanças de hábitos sustentáveis. Não trabalhamos com promessas de resultado nem com fórmulas prontas."),
+        "Sim, quando identificada a necessidade, a prescrição é feita de forma segura e baseada em evidências, após avaliação médica e sempre junto com mudanças de hábitos sustentáveis. Não trabalhamos com promessas de resultado nem com fórmulas prontas."),
 }
 FAQ_HOME = ["atendimento", "primeira", "dif-mfc", "tele", "convenio"]
 FAQ_GROUPS = [
     ("Consultas", ["atendimento", "primeira", "duracao", "exames"]),
-    ("Atendimento e agendamento", ["agendar", "tele", "convenio", "familia"]),
-    ("Especialidade e programas", ["dif-mfc", "vida", "emagrecimento"]),
+    ("Atendimento e agendamento", ["agendar", "tele", "convenio", "pagamento", "cancelamento", "familia"]),
+    ("Especialidades e programas", ["dif-mfc", "acupuntura", "vida", "emagrecimento"]),
 ]
 
 
@@ -349,16 +380,19 @@ def faq_html(keys):
 # ------------------------------------------------------------------ blog
 POSTS = [
     dict(slug="longevidade-e-qualidade-de-vida", title="Longevidade é qualidade de vida, não só mais anos",
-         cat="longevidade", catname="Longevidade", img="casal_abraco", pos="50% 40%", min=6,
+         cat="longevidade", catname="Longevidade", img="casal_abraco", pos="50% 40%", min=7,
          excerpt="O que realmente significa envelhecer bem e quais hábitos fazem diferença ao longo das décadas."),
-    dict(slug="longevidade-e-qualidade-de-vida", title="Médico de família ou clínico geral: qual a diferença?",
-         cat="familia", catname="Medicina de Família", img="familia2", pos="50% 40%", min=4,
-         excerpt="Entenda o papel do médico de família e por que ter um médico de referência faz diferença."),
+    dict(slug="longevidade-e-qualidade-de-vida", title="Acupuntura médica: uma aliada no cuidado da dor crônica",
+         cat="acupuntura", catname="Acupuntura Médica", img="dra_acupuntura", pos="50% 28%", min=5,
+         excerpt="Com diagnóstico antes do tratamento, a acupuntura feita por médica especialista complementa o cuidado da dor crônica."),
+    dict(slug="diu-e-implante", title="DIU e implante: contracepção de longa duração, sem preocupação diária",
+         cat="mulher", catname="Saúde da Mulher", img="mulher_campo", pos="50% 40%", min=5,
+         excerpt="DIU e implante estão entre os métodos mais eficazes que existem, duram anos e não dependem de lembrar todos os dias. Entenda as diferenças."),
     dict(slug="longevidade-e-qualidade-de-vida", title="Sono e metabolismo: o que um tem a ver com o outro",
          cat="estilo", catname="Estilo de vida", img="sono", pos="50% 40%", min=5,
          excerpt="Dormir mal afeta apetite, energia e glicemia. Veja como o sono entra no cuidado com a saúde."),
     dict(slug="longevidade-e-qualidade-de-vida", title="Menopausa: o que muda no corpo e como se cuidar",
-         cat="mulher", catname="Saúde da Mulher", img="mulher_grisalha", pos="50% 30%", min=7,
+         cat="mulher", catname="Saúde da Mulher", img="mulher_grisalha", pos="50% 72%", min=7,
          excerpt="Sintomas, sono, humor, ossos e coração: um guia para atravessar essa fase com informação."),
     dict(slug="longevidade-e-qualidade-de-vida", title="Emagrecer com saúde: por que o acompanhamento faz diferença",
          cat="emagrecimento", catname="Emagrecimento", img="comida2", pos="50% 50%", min=5,
@@ -380,17 +414,23 @@ def post_card(p, r):
 
 
 # ------------------------------------------------------------------ pré-agendamento (pop-up + versão na página de contato)
-BK_AREAS = [(s["name"], s["icon"], s["short"]) for s in SPECS] + [
-    ("Programa Vida Atthis", "sparkle", "Acompanhamento de 6 meses para saúde integral."),
+def bk_name(s):
+    return s["bk"][0] if s.get("bk") else s["name"]
+
+
+BK_AREAS = [(bk_name(s), s["icon"], s["bk"][1] if s.get("bk") else s["short"]) for s in SPECS] + [
+    ("Programa Vida Atthis", "sparkle", "Acompanhamento de 4, 6 ou 12 meses para saúde integral e Medicina do Estilo de Vida."),
     ("Ainda não sei", "help", "Quero uma avaliação geral para entender por onde começar."),
 ]
-BK_OBJETIVOS = ["Prevenir doenças", "Ter mais energia", "Dormir melhor", "Cuidar do peso", "Melhorar a alimentação",
-                "Começar a me exercitar", "Controlar pressão, glicemia ou colesterol", "Passar bem pela menopausa",
+BK_OBJETIVOS = ["Tratar obesidade", "Tratar dor crônica", "Controlar pressão, glicemia ou colesterol",
+                "Prevenir doenças", "Ter mais energia", "Dormir melhor", "Cuidar do peso", "Melhorar a alimentação",
+                "Começar a me exercitar", "Passar bem pela menopausa",
                 "Envelhecer com autonomia", "Fazer um check-up", "Reduzir o estresse", "Organizar exames e medicamentos"]
 BK_IDADE = ["Até 29", "30 a 39", "40 a 49", "50 a 59", "60 a 69", "70 ou mais"]
 BK_ACOMP = ["Sim, regularmente", "Às vezes", "Não, há algum tempo"]
-BK_COND = ["Hipertensão", "Diabetes ou pré-diabetes", "Colesterol alterado", "Tireoide", "Ansiedade ou depressão",
-           "Nenhuma", "Prefiro falar na consulta"]
+BK_COND = ["Hipertensão", "Diabetes ou pré-diabetes", "Colesterol alterado", "Obesidade", "Dor crônica", "Tireoide",
+           "Ansiedade ou depressão", "Nenhuma", "Prefiro falar na consulta"]
+BK_PARA = ["Sou eu", "Um familiar", "Eu e minha família"]
 BK_PERIODO = ["Manhã", "Tarde", "Qualquer horário"]
 BK_ORIGEM = ["Instagram", "Google", "Indicação", "Já sou paciente", "Outro"]
 BK_STEPS = ["Você", "Motivo", "Objetivos", "Saúde", "Preferências", "Revisão"]
@@ -411,6 +451,8 @@ def booking(r, p="m", inline=False):
         for n, i, s in BK_AREAS)
     fmt = (f'<label class="bcard"><input type="radio" name="formato" value="Presencial (Asa Sul, Brasília)"><span class="bcard__tick">{tick}</span>'
            f'<span class="bcard__in"><span class="bcard__ic">{ic("pin")}</span><span><strong>Presencial</strong><small>Consultório na Asa Sul, Brasília.</small></span></span></label>'
+           f'<label class="bcard"><input type="radio" name="formato" value="Domiciliar"><span class="bcard__tick">{tick}</span>'
+           f'<span class="bcard__in"><span class="bcard__ic">{ic("home")}</span><span><strong>Domiciliar</strong><small>Atendimento em casa, conforme avaliação.</small></span></span></label>'
            f'<label class="bcard"><input type="radio" name="formato" value="Telemedicina"><span class="bcard__tick">{tick}</span>'
            f'<span class="bcard__in"><span class="bcard__ic">{ic("video")}</span><span><strong>Telemedicina</strong><small>De onde você estiver, por vídeo.</small></span></span></label>'
            f'<label class="bcard"><input type="radio" name="formato" value="Sem preferência"><span class="bcard__tick">{tick}</span>'
@@ -449,9 +491,9 @@ def booking(r, p="m", inline=False):
             <div class="bfield"><input id="{p}-tel" name="telefone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required><label for="{p}-tel">WhatsApp com DDD</label></div>
             <div class="bfield"><input id="{p}-email" name="email" type="email" placeholder=" " autocomplete="email"><label for="{p}-email">E-mail (opcional)</label></div>
           </div>
-          <p class="blabel">A consulta é para</p>
-          <div class="bchips">{_opts("para", ["Mim", "Um familiar", "Mim e minha família"], checked="Mim")}</div>
-          <div class="bfield bcond" data-cond="para" data-cond-not="Mim"><input id="{p}-fam" name="familiar" placeholder=" "><label for="{p}-fam">Nome e idade do familiar (opcional)</label></div>
+          <p class="blabel">Interessado na consulta</p>
+          <div class="bchips">{_opts("para", BK_PARA, checked=BK_PARA[0])}</div>
+          <div class="bfield bcond" data-cond="para" data-cond-not="{BK_PARA[0]}"><input id="{p}-fam" name="familiar" placeholder=" "><label for="{p}-fam">Nome e idade do familiar (opcional)</label></div>
           <p class="berror" aria-live="polite"></p>
         </section>
 
@@ -488,7 +530,7 @@ def booking(r, p="m", inline=False):
         <section class="bstep" data-step="4">
           <p class="bstep__kicker">Etapa 5 · Preferências</p>
           <h3 class="bstep__q">Como você prefere <em>o seu atendimento?</em></h3>
-          <div class="bcards bcards--3" style="margin-top:22px">{fmt}</div>
+          <div class="bcards" style="margin-top:22px">{fmt}</div>
           <p class="blabel">Melhor período para a equipe falar com você</p>
           <div class="bchips">{_opts("periodo", BK_PERIODO, checked="Qualquer horário")}</div>
           <p class="blabel">Como conheceu a Atthis? <span class="opt">(opcional)</span></p>
@@ -598,11 +640,11 @@ def footer(r):
         <li>{ic("pin")}<a href="{MAPS_DIR}" target="_blank" rel="noopener">{ADDRESS_1}<br>{ADDRESS_2}</a></li>
         <li>{ic("phone")}<button type="button" class="footer-link" data-agendar>WhatsApp {WA_TXT}</button></li>
         <li>{ic("insta")}<a href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_HANDLE}</a></li>
-        <li>{ic("video")}<span>Presencial e telemedicina</span></li>
+        <li>{ic("video")}<span>Presencial, domiciliar e telemedicina</span></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>Responsável técnica: <strong>{DRA}</strong> · {TITULO} · {REG}</span>
+      <span>Responsável técnica: <strong>{DRA}</strong> · {TITULO_FULL} · {REG}</span>
       <span>© <span data-year>2026</span> {BRAND} · {CNPJ}</span>
       <span>Conteúdo informativo. Não substitui a consulta médica.</span>
     </div>
@@ -638,7 +680,7 @@ def page(path, title, desc, body, active="", jsonld=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/style.css?v=20261201l">
+<link rel="stylesheet" href="{r}assets/css/style.css?v=20261208a">
 <script>(function(h){{h.classList.add('js-loading');try{{if(sessionStorage.getItem('atthis-v'))h.classList.add('is-return')}}catch(e){{}}setTimeout(function(){{h.classList.remove('js-loading')}},6000)}})(document.documentElement);</script>
 {ld}
 </head>
@@ -658,7 +700,7 @@ def page(path, title, desc, body, active="", jsonld=None):
 </main>
 {footer(r)}
 {booking(r, "m")}
-<script src="{r}assets/js/main.js" defer></script>
+<script src="{r}assets/js/main.js?v=20261208a" defer></script>
 </body>
 </html>
 '''
@@ -683,7 +725,7 @@ def cta_block(r, title="Sua saúde merece <em>tempo, escuta e continuidade.</em>
       <div class="cta__side">
         {agendar(label="Fazer pré-agendamento")}
         {btn("Outras formas de contato", f"{r}contato.html", "ghost")}
-        <p>{ADDRESS_1} · {ADDRESS_2}<br>Presencial ou por telemedicina</p>
+        <p>{ADDRESS_1} · {ADDRESS_2}<br>Presencial, domiciliar ou por telemedicina</p>
       </div>
     </div>
   </div>
@@ -712,12 +754,12 @@ def program_block(r):
     </div>
     <div>
       <p class="eyebrow" data-reveal>Programa de acompanhamento</p>
-      <h2 class="title" data-reveal>Seis meses para cuidar da sua saúde <em>por inteiro.</em></h2>
-      <p class="lead" data-reveal style="margin-top:26px">O Vida Atthis é o programa de acompanhamento da Atthis: um plano de 6 meses para saúde integral, com avaliação, prioridades definidas em conjunto e acompanhamento próximo ao longo do caminho.</p>
+      <h2 class="title" data-reveal>4, 6 ou 12 meses para cuidar da sua saúde <em>por inteiro.</em></h2>
+      <p class="lead" data-reveal style="margin-top:26px">O Vida Atthis é o programa de acompanhamento da Atthis: um plano de 4, 6 ou 12 meses para saúde integral e Medicina do Estilo de Vida, com avaliação, prioridades definidas em conjunto e acompanhamento próximo ao longo do caminho.</p>
       <!-- VALIDAR: etapas e o que o programa inclui (não recebido). Texto abaixo é genérico. -->
       <ul class="program__list" data-stagger>
         <li><b>i.</b><div><strong>Avaliação inicial completa</strong><span>Histórico, hábitos, exames e objetivos.</span></div></li>
-        <li><b>ii.</b><div><strong>Plano individualizado</strong><span>Metas realistas e prioridades claras para os seis meses.</span></div></li>
+        <li><b>ii.</b><div><strong>Plano individualizado</strong><span>Metas realistas e prioridades claras para todo o período.</span></div></li>
         <li><b>iii.</b><div><strong>Acompanhamento contínuo</strong><span>Retornos e ajustes ao longo de todo o programa.</span></div></li>
       </ul>
       <div class="btn-row" data-reveal>{agendar("light", "Quero conhecer o programa", "Programa Vida Atthis")}</div>
@@ -743,7 +785,7 @@ def exp_block(r, head=True):
       <div class="exp__item"><div class="exp__ic">{ic("loop")}</div><h3 class="h3">Acompanhamento contínuo</h3><p>Retornos e ajustes ao longo do tempo, e não uma consulta isolada.</p></div>
     </div>
     <div class="info-bar" data-stagger>
-      <div class="info-bar__item">{ic("pin")}<div><strong>Presencial ou online</strong><span>Consultório na Asa Sul ou telemedicina</span></div></div>
+      <div class="info-bar__item">{ic("pin")}<div><strong>Presencial, domiciliar ou online</strong><span>Consultório na Asa Sul, em casa ou por telemedicina</span></div></div>
       <div class="info-bar__item">{ic("receipt")}<div><strong>Atendimento particular</strong><span>Recibo para reembolso do convênio, quando aplicável</span></div></div>
       <div class="info-bar__item">{ic("calendar")}<div><strong>Pré-agendamento simples</strong><span>Em poucos passos, direto para o WhatsApp</span></div></div>
     </div>
@@ -760,7 +802,7 @@ def home(r):
       </a>''' for i, s in enumerate(SPECS))
 
     journey = [
-        ("Primeiro contato", "Você faz o pré-agendamento pelo site e escolhe o melhor formato: presencial, na Asa Sul, ou por telemedicina.", "oliveira", "50% 50%", "calendar", "Pré-agendamento enviado", "Presencial ou online · você escolhe"),
+        ("Primeiro contato", "Você faz o pré-agendamento pelo site e escolhe o melhor formato: presencial, em Brasília/Asa Sul, domiciliar ou por telemedicina.", "oliveira", "50% 50%", "calendar", "Pré-agendamento enviado", "Presencial, domiciliar ou online"),
         ("Consulta de avaliação", "Cerca de 60 minutos com a Dra. Aclair para conhecer sua história, seus hábitos, seus exames e seus objetivos.", "dra_largo", "50% 22%", "clock", "Consulta · 60 minutos", "Escuta completa, sem pressa"),
         ("Plano personalizado", "Construímos juntos um plano de cuidado com metas realistas e prioridades claras.", "caderno", "50% 50%", "compass", "Seu plano de cuidado", "Prioridades definidas em conjunto"),
         ("Acompanhamento contínuo", "Retornos para ajustar o plano, revisar exames e acompanhar sua evolução, presencialmente ou online.", "tele", "50% 40%", "loop", "Próximo retorno agendado", "Ajustes conforme a sua evolução"),
@@ -798,9 +840,12 @@ def home(r):
     </div>
     <div class="hero-full__id fade-up" style="--d:5">
       <p class="hero-full__name">{DRA}</p>
-      <p>{TITULO}</p>
-      <p class="hero-full__reg">CRM-DF 18142<span class="sep">, </span><br>RQE 15614 e RQE 20140</p>
-      <p class="hero-full__place">Asa Sul, Brasília, e por telemedicina</p>
+      <ul class="hero-full__specs">
+        <li>Medicina de Família e Comunidade<span>RQE 15614</span></li>
+        <li>Acupuntura<span>RQE 20140</span></li>
+      </ul>
+      <p class="hero-full__reg">CRM-DF 18142</p>
+      <p class="hero-full__place">Brasília-DF e telemedicina</p>
     </div>
   </div>
 </section>
@@ -831,19 +876,19 @@ def home(r):
 <section class="section section--sand texture">
   <div class="container about">
     <div class="about__media" data-reveal>
-      <div class="about__img">{pic("dra_consultorio", "Dra. Aclair Dallagranna no consultório", pos="50% 20%")}</div>
+      <div class="about__img">{pic("dra_renda", "Dra. Aclair Dallagranna sorrindo, de braços cruzados", pos="50% 20%")}</div>
       <div class="about__detail">{pic("eucalipto", "", "240px", widths=(500, 900))}</div>
     </div>
     <div>
       <p class="eyebrow" data-reveal>A médica</p>
       <h2 class="title" data-reveal>Dra. Aclair <em>Dallagranna</em></h2>
-      <p class="lead" data-reveal style="margin-top:26px">Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável.</p>
-      <p data-reveal>Seu trabalho é acompanhar pessoas ao longo do tempo: entender a história de cada paciente, prevenir doenças, cuidar das condições crônicas e construir hábitos que façam sentido para a vida real.</p>
+      <p class="lead" data-reveal style="margin-top:26px">Médica de Família e Comunidade e acupunturista, médica desde 2010, com pós-graduação em Envelhecimento Saudável pela PUCRS.</p>
+      <p data-reveal>Seu trabalho é acompanhar pessoas ao longo do tempo, principalmente a partir dos 40 anos: prevenir e tratar doenças crônicas, preservar a autonomia e construir hábitos que façam sentido para a vida real, por meio da Medicina do Estilo de Vida.</p>
       <ul class="creds" data-stagger>
-        <li>{ic("check")}Residência em Medicina de Família e Comunidade</li>
-        <li>{ic("check")}Formação em envelhecimento saudável e em emagrecimento responsável</li>
-        <li>{ic("check")}Referência técnica distrital no cuidado de doenças crônicas (SES-DF)</li>
-        <li>{ic("check")}Atendimento presencial em Brasília e por telemedicina</li>
+        <li>{ic("check")}Residência em Medicina de Família e Comunidade (SES-DF)</li>
+        <li>{ic("check")}Especialização em Acupuntura (CMA-GO)</li>
+        <li>{ic("check")}Pós-graduação em Envelhecimento Saudável (PUCRS)</li>
+        <li>{ic("check")}Referência Técnica Distrital no cuidado de doenças crônicas (SES-DF)</li>
       </ul>
       <div class="btn-row" data-reveal>{btn("Conheça a trajetória", f"{r}sobre.html")}</div>
       <p class="reg" data-reveal style="margin-top:22px">{REG}</p>
@@ -924,12 +969,13 @@ def sobre(r):
       <nav class="crumbs fade-up"><a href="{r}index.html">Início</a><span>/</span>A médica</nav>
       <p class="eyebrow fade-up" style="--d:0">A médica</p>
       <h1 class="display"><span class="line-reveal"><span>Dra. Aclair</span></span><span class="line-reveal"><span style="--d:1"><em>Dallagranna</em></span></span></h1>
-      <p class="lead fade-up" style="--d:2">Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e em emagrecimento seguro e responsável. Atende em Brasília e por telemedicina.</p>
+      <!-- VALIDAR: textos desta página em primeira pessoa, a partir da mini bio enviada pela Dra. em 07/12/2026. -->
+      <p class="lead fade-up" style="--d:2">Sou Médica de Família e Comunidade e acupunturista, fundadora da {BRAND}. Ajudo pessoas, principalmente a partir dos 40 anos, a prevenir e tratar doenças crônicas e a envelhecer com autonomia, com Medicina do Estilo de Vida e um acompanhamento próximo, contínuo e personalizado.</p>
       <div class="btn-row fade-up" style="--d:3;margin-top:36px">{agendar()}</div>
       <p class="reg fade-up" style="--d:4;margin-top:22px">{REG}</p>
     </div>
     <div class="hero__media fade-up" style="--d:2;justify-self:end">
-      <div class="hero-photo">{pic("dra_consultorio", "Dra. Aclair Dallagranna no consultório", eager=True, pos="50% 15%")}</div>
+      <div class="hero-photo">{pic("dra_jaleco_retrato", "Dra. Aclair Dallagranna de jaleco, no consultório", eager=True, pos="50% 18%")}</div>
     </div>
   </div>
 </section>
@@ -941,11 +987,10 @@ def sobre(r):
       <h2 class="title" data-reveal>Uma trajetória dedicada ao <em>cuidado integral.</em></h2>
     </div>
     <div class="prose" data-reveal>
-      <!-- VALIDAR: texto baseado no site atual e na apresentação do Instagram. -->
-      <p>Médica desde 2010, a Dra. Aclair fez residência em Medicina de Família e Comunidade e dedicou a carreira ao cuidado contínuo das pessoas, em diferentes fases da vida.</p>
-      <p>Atuou como Referência Técnica Distrital pela Secretaria de Saúde do Distrito Federal, com ênfase no cuidado de doenças crônicas, e se dedica à formação de novos médicos, incluindo treinamentos para a inserção de DIU.</p>
-      <p>Hoje, seu trabalho une Medicina do Estilo de Vida, longevidade, emagrecimento responsável e saúde da mulher, com uma convicção: viver mais é consequência, e viver bem é uma escolha que começa com pequenas ações.</p>
-      <p>A {BRAND} nasce desse propósito: oferecer gestão personalizada da saúde, com tempo para escutar, ciência para orientar e continuidade para acompanhar.</p>
+      <p>Sou médica desde 2010. Fiz residência em Medicina de Família e Comunidade pela Secretaria de Saúde do Distrito Federal e construí uma longa trajetória na Atenção Primária, cuidando de pessoas e famílias de forma contínua, em diferentes fases da vida.</p>
+      <p>Atuo como Referência Técnica Distrital pela Secretaria de Saúde do Distrito Federal, com ênfase no cuidado de doenças crônicas, e me dedico à formação de novos médicos, incluindo treinamentos para a inserção de DIU e de implante contraceptivo.</p>
+      <p>Hoje, meu trabalho une Medicina do Estilo de Vida, acupuntura, longevidade, emagrecimento responsável e saúde da mulher. Meu maior propósito é ajudar as pessoas a mudar de vida por meio de alimentação, atividade física, sono, manejo do estresse, relações saudáveis e redução de substâncias nocivas, com atenção especial à força muscular, à saúde mental e à autonomia ao longo do envelhecimento.</p>
+      <p>Tenho uma convicção: viver mais é consequência, e viver bem é uma escolha que começa com pequenas ações. A {BRAND} nasceu em 2021 desse propósito: oferecer gestão personalizada da saúde, com tempo para escutar, ciência para orientar e continuidade para acompanhar.</p>
     </div>
   </div>
   <div class="container">
@@ -960,21 +1005,36 @@ def sobre(r):
 <section class="section">
   <div class="container split">
     <div class="about__media" data-reveal>
-      <div class="about__img">{pic("dra_retrato", "Dra. Aclair Dallagranna com jaleco da Medicina de Família", pos="50% 25%")}</div>
+      <div class="about__img">{pic("dra_blusa", "Dra. Aclair Dallagranna no consultório", pos="50% 20%")}</div>
     </div>
     <div>
       <p class="eyebrow" data-reveal>Formação</p>
       <h2 class="title title--md" data-reveal>Ciência como base, <em>escuta como método.</em></h2>
-      <!-- VALIDAR: instituições de graduação/residência e a especialidade de cada RQE. Informações do Instagram. -->
       <ol class="timeline" style="margin-top:44px" data-stagger>
-        <li><b>2010</b><strong>Graduação em Medicina</strong><span>Instituição a confirmar</span></li>
-        <li><b>2014</b><strong>Residência em Medicina de Família e Comunidade</strong><span>Especialista com Registro de Qualificação (RQE)</span></li>
-        <li><b>Pós-graduação</b><strong>Ensino médico</strong><span>Formação de mais de 80 novos médicos ao longo da trajetória</span></li>
-        <li><b>2021</b><strong>Pós-graduação em Acupuntura médica</strong><span>CMBA</span></li>
-        <li><b>Formação complementar</b><strong>Envelhecimento saudável e emagrecimento seguro e responsável</strong><span>Medicina do Estilo de Vida e longevidade</span></li>
-        <li><b>Formação complementar</b><strong>Terapia Comunitária Integrativa</strong><span>Cuidado em grupo e escuta comunitária</span></li>
+        <li><b>2010</b><strong>Graduação em Medicina</strong><span>Faculdades Integradas da União Educacional do Planalto Central (FACIPLAC), Brasília-DF</span></li>
+        <li><b>2012–2014</b><strong>Residência em Medicina de Família e Comunidade</strong><span>Escola Superior de Ciências da Saúde (ESCS-FEPECS), SES-DF · RQE 15614</span></li>
+        <li><b>2018</b><strong>Formação em Terapia Comunitária Integrativa</strong><span>MISMEC-CE / Universidade Federal do Ceará</span></li>
+        <li><b>2019–2021</b><strong>Especialização em Acupuntura</strong><span>Colégio Médico de Acupuntura de Goiás (CMA-GO) · RQE 20140</span></li>
+        <li><b>Pós-graduação</b><strong>Envelhecimento Saudável: Prevenção, Tratamento e Cuidado</strong><span>PUCRS</span></li>
+        <li><b>Atualização</b><strong>Medicina do Estilo de Vida</strong><span>American College of Lifestyle Medicine e Colégio Brasileiro de Medicina do Estilo de Vida</span></li>
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container split">
+    <div>
+      <p class="eyebrow" data-reveal>Experiência</p>
+      <h2 class="title title--md" data-reveal>Do SUS ao consultório, <em>o mesmo cuidado contínuo.</em></h2>
+      <p class="lead" data-reveal style="margin-top:24px">A experiência na Atenção Primária é a base do meu trabalho no consultório: olhar para a pessoa como um todo, coordenar o cuidado quando há vários especialistas envolvidos e construir, junto com você, um plano realista e baseado em evidências.</p>
+    </div>
+    <ul class="check-list" data-stagger>
+      <li>{ic("check")}<div><strong>Fundadora e médica da {BRAND}, desde 2021</strong><span>Consultório particular em Brasília dedicado à gestão personalizada da saúde, à prevenção, ao tratamento de condições crônicas e à longevidade saudável.</span></div></li>
+      <li>{ic("check")}<div><strong>Médica de Família na Atenção Primária do DF, desde 2012</strong><span>Cuidado contínuo de pessoas e famílias e coordenação de grupos de promoção da saúde.</span></div></li>
+      <li>{ic("check")}<div><strong>Preceptora da Residência em Medicina de Família e Comunidade da SES-DF</strong><span>Formação de novos médicos de família, orientação de trabalhos de conclusão e participação em bancas avaliadoras, incluindo a Especialização em Preceptoria em MFC da UFCSPA (2018).</span></div></li>
+      <li>{ic("check")}<div><strong>Instrutora em qualificação em contracepção com enfoque em DIU</strong><span>Oficina prática do Ministério da Saúde, Programa Mais Médicos (2024).</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -983,7 +1043,7 @@ def sobre(r):
     <div class="sec-head">
       <div><p class="eyebrow" data-reveal>Filosofia de atendimento</p>
       <h2 class="title" data-reveal>O que guia <em>cada consulta.</em></h2></div>
-      <p class="lead" data-reveal style="color:rgba(232,223,209,.85)">Quatro princípios que orientam a forma de cuidar da {BRAND}.</p>
+      <p class="lead" data-reveal style="color:rgba(232,223,209,.85)">Cuidado centrado na pessoa, baseado em evidências e construído com metas realistas. Mais do que tratar doenças já instaladas, o objetivo é agir antes, preservando a autonomia e a qualidade de vida ao longo dos anos.</p>
     </div>
     <div class="values" data-stagger>
       <div class="value"><b>i.</b><h3>Escuta</h3><p>Tempo para entender sua história, sem pressa e sem julgamentos.</p></div>
@@ -1029,13 +1089,13 @@ def sobre(r):
 def especialidades(r):
     rows = "".join(f'''
     <article class="spec-row">
-      <a class="spec-row__img" href="{r}especialidades/{s["slug"]}.html" data-reveal="clip">{pic(s["img"], s["name"], "(max-width: 920px) 100vw, 50vw", pos=s["pos"])}</a>
+      <a class="spec-row__img" href="{r}especialidades/{s["slug"]}.html" data-reveal="clip">{pic(s["img"], s.get("alt", s["name"]), "(max-width: 920px) 100vw, 50vw", pos=s["pos"])}</a>
       <div>
         <span class="num" data-reveal>0{i+1}</span>
         <h2 class="title title--md" data-reveal>{s["name"]}</h2>
         <p class="lead" data-reveal>{s["intro"]}</p>
         <ul data-stagger>{"".join(f"<li>{t}</li>" for t in s["tags"])}</ul>
-        <div class="btn-row" data-reveal>{btn("Conhecer", f"{r}especialidades/{s['slug']}.html", "ghost")}{agendar(label="Agendar", area=s["name"])}</div>
+        <div class="btn-row" data-reveal>{btn("Conhecer", f"{r}especialidades/{s['slug']}.html", "ghost")}{agendar(label="Agendar", area=bk_name(s))}</div>
       </div>
     </article>''' for i, s in enumerate(SPECS))
     return f'''
@@ -1079,14 +1139,38 @@ def spec_page(s):
   <div class="container">
     <div class="sec-head">
       <div><p class="eyebrow" data-reveal>O que cuidamos</p>
-      <h2 class="title title--md" data-reveal>Frentes de <em>cuidado.</em></h2></div>
-      <p class="lead" data-reveal>Cada frente é avaliada de forma individual e entra no plano de acordo com as suas prioridades.</p>
+      <h2 class="title title--md" data-reveal>{s.get("pilares_titulo", "Frentes de <em>cuidado.</em>")}</h2></div>
+      <p class="lead" data-reveal>{s.get("pilares_lead", "Cada frente é avaliada de forma individual e entra no plano de acordo com as suas prioridades.")}</p>
     </div>
     <div class="pillars" data-stagger>{cards}</div>
   </div>
 </section>'''
+        tech = ""
+        if s.get("tech"):
+            tech = f'''
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="tech" data-reveal>
+      <div class="tech__head">
+        <p class="eyebrow">Tecnologia aliada ao cuidado</p>
+        <h2 class="title title--md">Avaliação com <em>dados do seu corpo.</em></h2>
+        <p>A avaliação de longevidade e de emagrecimento é acompanhada com tecnologia: medidas objetivas que ajudam a definir o plano e a acompanhar a sua evolução ao longo do tempo.</p>
+      </div>
+      <ul class="tech__list">
+        <li><span class="tech__ic">{ic("pulse")}</span><div><strong>Avaliação de força</strong><span>Força de preensão da mão, um marcador simples de força muscular e de autonomia.</span></div></li>
+        <li><span class="tech__ic">{ic("scale")}</span><div><strong>Bioimpedância</strong><span>Composição corporal: massa muscular, gordura e água, muito além do peso na balança.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>'''
         como = "".join(f'<div class="exp__item"><div class="exp__ic exp__ic--num">0{k+1}</div><h3 class="h3">{a}</h3><p>{b}</p></div>' for k, (a, b) in enumerate(s["como"]))
         notice = f'<div class="notice" style="margin-top:48px" data-reveal>{ic("info")}<span>{s["notice"]}</span></div>' if s.get("notice") else ""
+        if s.get("hero_portrait"):  # foto real da Dra. (vertical): mesmo enquadramento do topo da página "A médica"
+            hero_img = (f'<div class="hero__media fade-up" style="--d:2;justify-self:end"><div class="hero-photo">'
+                        f'{pic(s["img"], s["alt"], eager=True, pos=s["hero_portrait"])}</div></div>')
+        else:
+            hero_img = (f'<div class="page-hero__img fade-up" style="--d:2">'
+                        f'{pic(s["img"], s.get("alt", s["name"] + " (foto ilustrativa)"), "(max-width: 920px) 100vw, 45vw", eager=True, pos=s["pos"])}</div>')
         others = [o for o in SPECS if o is not s][:3] if i < 3 else [o for o in SPECS if o is not s][-3:]
         rel = "".join(f'<a href="{r}especialidades/{o["slug"]}.html">{o["name"]}{ic("arrow")}</a>' for o in others)
         return f'''
@@ -1097,13 +1181,14 @@ def spec_page(s):
       <p class="eyebrow fade-up">{s["name"]}</p>
       <h1 class="title" style="font-size:clamp(2.6rem,5.2vw,5rem)"><span class="line-reveal"><span>{s["title"]}</span></span></h1>
       <p class="lead fade-up" style="--d:2">{s["intro"]}</p>
-      <div class="btn-row fade-up" style="--d:3;margin-top:36px">{agendar(area=s["name"])}{btn("Como funciona", f"{r}como-funciona.html", "ghost")}</div>
+      <div class="btn-row fade-up" style="--d:3;margin-top:36px">{agendar(area=bk_name(s))}{btn("Como funciona", f"{r}como-funciona.html", "ghost")}</div>
     </div>
-    <div class="page-hero__img fade-up" style="--d:2">{pic(s["img"], s["name"] + " (foto ilustrativa)", "(max-width: 920px) 100vw, 45vw", eager=True, pos=s["pos"])}</div>
+    {hero_img}
   </div>
 </section>
 {para}
 {pil}
+{tech}
 <section class="section section--mist texture">
   <div class="container">
     <div class="sec-head">
@@ -1121,7 +1206,7 @@ def spec_page(s):
       <img src="{r}assets/img/dra/dra-avatar.jpg" alt="{DRA}">
       <div>
         <p class="title title--md"><em>“{s["quote"]}”</em></p>
-        <p class="reg" style="margin-top:18px">{DRA} · {TITULO}</p>
+        <p class="reg" style="margin-top:18px">{DRA} · {TITULO_FULL}</p>
       </div>
     </div>
   </div>
@@ -1151,8 +1236,8 @@ def spec_page(s):
 # ------------------------------------------------------------------ COMO FUNCIONA
 def como_funciona(r):
     steps = [
-        ("Primeiro contato", "Você faz o pré-agendamento pelo site, conta o que procura e escolhe o formato: presencial, na Asa Sul, ou por telemedicina.", "oliveira", "50% 50%", "calendar", "Pré-agendamento enviado"),
-        ("Consulta de avaliação", "Cerca de 60 minutos com a Dra. Aclair para conhecer sua história, seus hábitos, seus exames e seus objetivos.", "dra_largo", "50% 20%", "clock", "Consulta com a Dra. Aclair"),
+        ("Primeiro contato", "Você faz o pré-agendamento pelo site, conta o que procura e escolhe o formato: presencial, em Brasília/Asa Sul, domiciliar ou por telemedicina.", "oliveira", "50% 50%", "calendar", "Pré-agendamento enviado"),
+        ("Consulta de avaliação", "Cerca de 60 minutos com a Dra. Aclair para conhecer sua história, seus hábitos, seus exames e seus objetivos. Na longevidade e no emagrecimento, a avaliação conta com tecnologia: avaliação de força e bioimpedância.", "dra_largo", "50% 20%", "clock", "Consulta com a Dra. Aclair"),
         ("Plano personalizado", "Construímos juntos um plano de cuidado com metas realistas, prioridades claras e orientações práticas.", "caderno", "50% 50%", "compass", "Plano de cuidado definido"),
         ("Acompanhamento contínuo", "Retornos para revisar exames, ajustar o plano e acompanhar sua evolução, presencialmente ou online.", "tele", "50% 40%", "loop", "Próximo retorno agendado"),
         ("Autonomia ao longo da vida", "Hábitos consolidados e prevenção como rotina, para viver cada fase com mais saúde e independência.", "casal_abraco", "50% 45%", "sun", "Cuidar hoje transforma o amanhã"),
@@ -1252,13 +1337,46 @@ def blog(r):
 '''
 
 
-def artigo(r):
-    p = POSTS[0]
-    rel = "".join(post_card(x, r) for x in POSTS[1:4])
-    toc = [("envelhecer-bem", "O que é envelhecer bem"), ("habitos", "Cinco hábitos que fazem diferença"),
-           ("acompanhamento", "Por que o acompanhamento ajuda"), ("comecar", "Por onde começar")]
-    toc_html = "".join(f'<a href="#{a}">{b}</a>' for a, b in toc)
-    return f'''
+ARTIGO_LONGEVIDADE_TOC = [("envelhecer-bem", "O que é envelhecer bem"), ("habitos", "Sete hábitos que fazem diferença"),
+                          ("acompanhamento", "Por que o acompanhamento ajuda"), ("comecar", "Por onde começar")]
+ARTIGO_LONGEVIDADE = """
+        <p class="lead">Quando se fala em longevidade, é comum pensar apenas em viver mais. Mas a pergunta mais importante talvez seja outra: <em>como</em> queremos viver esses anos?</p>
+        <p>Longevidade com qualidade significa manter autonomia, disposição, memória e independência pelo maior tempo possível. E boa parte disso se constrói com escolhas feitas hoje, muito antes de qualquer problema aparecer.</p>
+        <h2 id="envelhecer-bem">O que é envelhecer bem</h2>
+        <p>Envelhecer bem não é evitar a passagem do tempo, e sim preservar a capacidade de fazer o que é importante para você: caminhar, trabalhar, conviver, viajar, cuidar de si e de quem ama. Essa capacidade depende da saúde física, mas também do sono, das relações, da saúde emocional e do acesso a um cuidado médico contínuo.</p>
+        <h2 id="habitos">Sete hábitos que fazem diferença</h2>
+        <h3>1. Movimente-se, e inclua força</h3>
+        <p>A atividade física regular está entre as medidas mais consistentes para a saúde ao longo da vida. Além dos exercícios aeróbicos, os exercícios de força ajudam a preservar a massa muscular e o equilíbrio, que são importantes para a autonomia e a prevenção de quedas.</p>
+        <h3>2. Durma bem</h3>
+        <p>O sono influencia o humor, a memória, o apetite e o metabolismo. Para a maioria dos adultos, recomenda-se ao menos sete horas por noite, com horários regulares.</p>
+        <h3>3. Coma comida de verdade</h3>
+        <p>O Guia Alimentar para a População Brasileira recomenda que a alimentação tenha como base alimentos in natura ou minimamente processados, com moderação nos ultraprocessados. Mais do que regras rígidas, vale construir uma rotina possível e prazerosa.</p>
+        <h3>4. Cultive vínculos</h3>
+        <p>Relações próximas, convivência e propósito também fazem parte da saúde. O isolamento social está associado a pior saúde física e mental ao longo dos anos.</p>
+        <h3>5. Faça prevenção no tempo certo</h3>
+        <p>Rastreamentos, vacinas e o controle de pressão, glicemia e colesterol devem seguir a sua idade, o seu histórico e os seus fatores de risco. Mais exames não significam, necessariamente, mais saúde.</p>
+        <h3>6. Cuide do estresse e da saúde mental</h3>
+        <p>O estresse constante interfere no sono, na pressão arterial, no apetite e no humor. Pausas ao longo do dia, atividade física, lazer e técnicas de respiração ou relaxamento ajudam. Ansiedade, tristeza ou desânimo que persistem merecem atenção e avaliação, e não só força de vontade.</p>
+        <h3>7. Evite substâncias tóxicas</h3>
+        <p>Parar de fumar traz benefícios em qualquer idade, e reduzir o consumo de álcool protege o coração, o fígado e o cérebro. Quando é difícil fazer isso sozinho, existe tratamento, e o acompanhamento médico ajuda a encontrar o melhor caminho.</p>
+        <blockquote>Viver mais é consequência. Viver bem é escolha, e começa com pequenas ações.</blockquote>
+        <h2 id="acompanhamento">Por que o acompanhamento ajuda</h2>
+        <p>Cada pessoa tem uma história, um contexto e prioridades diferentes. O acompanhamento médico contínuo permite identificar o que mais importa no seu caso, definir metas realistas e ajustar o plano ao longo do tempo, em vez de depender de consultas isoladas.</p>
+        <h2 id="comecar">Por onde começar</h2>
+        <ul>
+          <li>Escolha <strong>uma</strong> mudança possível para as próximas semanas.</li>
+          <li>Organize seus exames e a lista de medicamentos em uso.</li>
+          <li>Converse com um médico de referência sobre a sua prevenção.</li>
+        </ul>
+"""
+
+
+def artigo(p, toc, corpo):
+    """Página de artigo do blog. corpo = HTML do texto (dentro de .prose)."""
+    def body(r):
+        rel = "".join(post_card(x, r) for x in [o for o in POSTS if o is not p][:3])
+        toc_html = "".join(f'<a href="#{a}">{b}</a>' for a, b in toc)
+        return f'''
 <div class="read-progress" aria-hidden="true"></div>
 <section class="article-hero">
   <div class="container">
@@ -1273,36 +1391,13 @@ def artigo(r):
   <div class="container article-layout">
     <nav class="toc" aria-label="Neste artigo"><b>Neste artigo</b>{toc_html}</nav>
     <article class="article-body">
-      <!-- VALIDAR: artigo de exemplo — revisão técnica da Dra. antes de publicar. -->
+      <!-- VALIDAR: revisão técnica da Dra. antes de publicar. -->
       <div class="prose">
-        <p class="lead">Quando se fala em longevidade, é comum pensar apenas em viver mais. Mas a pergunta mais importante talvez seja outra: <em>como</em> queremos viver esses anos?</p>
-        <p>Longevidade com qualidade significa manter autonomia, disposição, memória e independência pelo maior tempo possível. E boa parte disso se constrói com escolhas feitas hoje, muito antes de qualquer problema aparecer.</p>
-        <h2 id="envelhecer-bem">O que é envelhecer bem</h2>
-        <p>Envelhecer bem não é evitar a passagem do tempo, e sim preservar a capacidade de fazer o que é importante para você: caminhar, trabalhar, conviver, viajar, cuidar de si e de quem ama. Essa capacidade depende da saúde física, mas também do sono, das relações, da saúde emocional e do acesso a um cuidado médico contínuo.</p>
-        <h2 id="habitos">Cinco hábitos que fazem diferença</h2>
-        <h3>1. Movimente-se, e inclua força</h3>
-        <p>A atividade física regular está entre as medidas mais consistentes para a saúde ao longo da vida. Além dos exercícios aeróbicos, os exercícios de força ajudam a preservar a massa muscular e o equilíbrio, que são importantes para a autonomia e a prevenção de quedas.</p>
-        <h3>2. Durma bem</h3>
-        <p>O sono influencia o humor, a memória, o apetite e o metabolismo. Para a maioria dos adultos, recomenda-se ao menos sete horas por noite, com horários regulares.</p>
-        <h3>3. Coma comida de verdade</h3>
-        <p>O Guia Alimentar para a População Brasileira recomenda que a alimentação tenha como base alimentos in natura ou minimamente processados, com moderação nos ultraprocessados. Mais do que regras rígidas, vale construir uma rotina possível e prazerosa.</p>
-        <h3>4. Cultive vínculos</h3>
-        <p>Relações próximas, convivência e propósito também fazem parte da saúde. O isolamento social está associado a pior saúde física e mental ao longo dos anos.</p>
-        <h3>5. Faça prevenção no tempo certo</h3>
-        <p>Rastreamentos, vacinas e o controle de pressão, glicemia e colesterol devem seguir a sua idade, o seu histórico e os seus fatores de risco. Mais exames não significam, necessariamente, mais saúde.</p>
-        <blockquote>Viver mais é consequência. Viver bem é escolha, e começa com pequenas ações.</blockquote>
-        <h2 id="acompanhamento">Por que o acompanhamento ajuda</h2>
-        <p>Cada pessoa tem uma história, um contexto e prioridades diferentes. O acompanhamento médico contínuo permite identificar o que mais importa no seu caso, definir metas realistas e ajustar o plano ao longo do tempo, em vez de depender de consultas isoladas.</p>
-        <h2 id="comecar">Por onde começar</h2>
-        <ul>
-          <li>Escolha <strong>uma</strong> mudança possível para as próximas semanas.</li>
-          <li>Organize seus exames e a lista de medicamentos em uso.</li>
-          <li>Converse com um médico de referência sobre a sua prevenção.</li>
-        </ul>
+{corpo}
         <div class="notice" style="margin-top:40px">{ic("info")}<span>Este conteúdo é informativo e não substitui a consulta médica. Cada caso deve ser avaliado individualmente.</span></div>
       </div>
     </article>
-    <aside><div class="author"><img src="{r}assets/img/dra/dra-avatar.jpg" alt="{DRA}"><div><strong>{DRA}</strong><span>{TITULO}<br>{REG}</span></div></div></aside>
+    <aside><div class="author"><img src="{r}assets/img/dra/dra-avatar.jpg" alt="{DRA}"><div><strong>{DRA}</strong><span>{TITULO_FULL}<br>{REG}</span></div></div></aside>
   </div>
 </section>
 <section class="section section--sand texture">
@@ -1313,6 +1408,64 @@ def artigo(r):
 </section>
 {cta_block(r)}
 '''
+    return body
+
+
+# Texto enviado pela Dra. em 08/12/2026. VALIDAR: prazos de duração atribuídos à Anvisa (Mirena® 8 anos; Implanon® 5 anos, out/2026).
+ARTIGO_DIU_TOC = [("eficacia", "Por que são tão eficazes"), ("diu-cobre", "DIU de cobre"), ("diu-hormonal", "DIU hormonal"),
+                  ("implante", "Implante contraceptivo"), ("escolha", "Qual é o melhor para mim?"),
+                  ("pontos", "Pontos importantes"), ("atthis", "Como a Atthis pode ajudar")]
+ARTIGO_DIU = f"""
+        <p class="lead">Esquecer a pílula, atrasar a injeção, ficar na dúvida se o método está funcionando: para muitas mulheres, a contracepção vira uma preocupação constante. Os chamados métodos de longa duração mudam essa realidade. Depois de colocados, funcionam por anos, sem depender de nenhuma ação diária.</p>
+        <p>Os principais são o DIU de cobre, o DIU hormonal e o implante contraceptivo (conhecido pelo nome comercial Implanon®). Todos são reversíveis: ao retirar, a fertilidade volta.</p>
+        <h2 id="eficacia">Por que eles são tão eficazes?</h2>
+        <p>A maior parte das falhas dos anticoncepcionais acontece no uso do dia a dia: um comprimido esquecido, um horário trocado. Nos métodos de longa duração, esse risco praticamente desaparece, porque a proteção não depende da memória. Por isso, estão entre os métodos mais eficazes disponíveis, com taxa de falha menor que 1%.</p>
+        <h2 id="diu-cobre">DIU de cobre</h2>
+        <ul>
+          <li><strong>Como funciona:</strong> é um pequeno dispositivo em forma de “T” colocado dentro do útero. O cobre cria um ambiente desfavorável aos espermatozoides.</li>
+          <li><strong>Não tem hormônio:</strong> uma boa opção para quem não pode ou não deseja usar hormônios.</li>
+          <li><strong>Duração:</strong> até 12 anos.</li>
+          <li><strong>O que esperar:</strong> a menstruação continua e pode ficar mais intensa ou com mais cólica, principalmente nos primeiros meses.</li>
+        </ul>
+        <h2 id="diu-hormonal">DIU hormonal</h2>
+        <ul>
+          <li><strong>Como funciona:</strong> também é colocado no útero e libera, aos poucos, uma pequena dose de hormônio (levonorgestrel) que age principalmente no local.</li>
+          <li><strong>Duração:</strong> depende do modelo. O Mirena®, por exemplo, teve o prazo ampliado pela Anvisa para até 8 anos quando usado para contracepção.</li>
+          <li><strong>O que esperar:</strong> costuma reduzir o fluxo e as cólicas. Em muitas mulheres a menstruação diminui bastante ou para, o que não faz mal à saúde. Sangramentos irregulares são comuns nos primeiros meses.</li>
+          <li><strong>Benefício extra:</strong> também pode ser indicado para tratar menstruação muito intensa.</li>
+        </ul>
+        <h2 id="implante">Implante contraceptivo (Implanon®)</h2>
+        <ul>
+          <li><strong>Como funciona:</strong> é um pequeno bastão flexível colocado sob a pele, na parte interna do braço. Ele libera um hormônio (etonogestrel) que impede a ovulação.</li>
+          <li><strong>Colocação:</strong> feita no consultório, com anestesia local, em poucos minutos.</li>
+          <li><strong>Duração:</strong> em outubro de 2026, a Anvisa ampliou o prazo de eficácia de 3 para 5 anos.</li>
+          <li><strong>O que esperar:</strong> o principal efeito é a mudança no padrão de sangramento, que pode ficar irregular, mais espaçado ou desaparecer. Esse padrão varia de mulher para mulher.</li>
+        </ul>
+        <h2 id="escolha">Qual é o melhor para mim?</h2>
+        <p>Não existe um método melhor para todas. A escolha leva em conta:</p>
+        <ul>
+          <li>se você prefere ou precisa evitar hormônios;</li>
+          <li>como é a sua menstruação hoje (intensa, com muita cólica, irregular);</li>
+          <li>suas condições de saúde e medicamentos em uso;</li>
+          <li>seus planos de gravidez para os próximos anos;</li>
+          <li>o que é mais confortável para você.</li>
+        </ul>
+        <p>Na consulta, a avaliação segue critérios médicos de segurança e, principalmente, as suas preferências. A decisão é sempre compartilhada.</p>
+        <h2 id="pontos">Pontos importantes</h2>
+        <ul>
+          <li>Nenhum desses métodos protege contra infecções sexualmente transmissíveis. O preservativo continua necessário para essa proteção.</li>
+          <li>Podem ser retirados a qualquer momento, por desejo de engravidar ou por adaptação ruim.</li>
+          <li>Uma consulta de retorno após a colocação ajuda a confirmar que está tudo bem e a esclarecer dúvidas sobre o sangramento.</li>
+        </ul>
+        <h2 id="atthis">Como a {BRAND} pode ajudar</h2>
+        <p>Na {BRAND}, a consulta de saúde da mulher inclui orientação completa sobre os métodos contraceptivos, avaliação individual e, quando indicado, a colocação do DIU ou do implante, com acompanhamento depois do procedimento.</p>
+        <p>Quer conversar sobre o método mais adequado para você? <button type="button" class="link-arrow" data-agendar data-area="Saúde da Mulher">Faça seu pré-agendamento{ic("arrow")}</button></p>
+"""
+
+ARTIGOS = {
+    "longevidade-e-qualidade-de-vida": (ARTIGO_LONGEVIDADE_TOC, ARTIGO_LONGEVIDADE),
+    "diu-e-implante": (ARTIGO_DIU_TOC, ARTIGO_DIU),
+}
 
 
 # ------------------------------------------------------------------ FAQ
@@ -1365,7 +1518,7 @@ def contato(r):
       <div class="contact-card"><span class="ic">{WA_SVG}</span><div><strong>WhatsApp</strong><span>{WA_TXT}</span></div></div>
       <div class="contact-card"><span class="ic">{ic("pin")}</span><div><strong>Consultório</strong><span>{ADDRESS_1}<br>{ADDRESS_2}</span><br><a class="link-arrow" href="{MAPS_DIR}" target="_blank" rel="noopener">Como chegar{ic("arrow")}</a></div></div>
       <!-- VALIDAR: horário de atendimento não informado. -->
-      <div class="contact-card"><span class="ic">{ic("clock")}</span><div><strong>Atendimento</strong><span>Com hora marcada, presencial ou por telemedicina. Horários a confirmar.</span></div></div>
+      <div class="contact-card"><span class="ic">{ic("clock")}</span><div><strong>Atendimento</strong><span>Com hora marcada: presencial, domiciliar ou por telemedicina. Horários a confirmar.</span></div></div>
       <div class="contact-card"><span class="ic">{ic("insta")}</span><div><strong>Instagram</strong><span>{INSTA_HANDLE}</span><br><a class="link-arrow" href="{INSTAGRAM}" target="_blank" rel="noopener">Seguir{ic("arrow")}</a></div></div>
     </div>
     <div class="map" data-reveal><iframe src="{MAPS_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: {ADDRESS_1}, Brasília"></iframe></div>
@@ -1384,18 +1537,20 @@ JSONLD = {
     "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_1, "addressLocality": "Brasília",
                 "addressRegion": "DF", "postalCode": "70390-095", "addressCountry": "BR"},
     "medicalSpecialty": ["PrimaryCare", "PreventiveMedicine"],
-    "employee": {"@type": "Physician", "name": "Dra. Aclair Dallagranna", "description": "Médica de Família e Comunidade · CRM-DF 18142 · RQE 15614 · RQE 20140"},
+    "employee": {"@type": "Physician", "name": "Dra. Aclair Dallagranna", "description": TITULO_FULL + " · " + REG},
     "sameAs": [INSTAGRAM],
 }
 
 if __name__ == "__main__":
-    page("index.html", "Início", "Medicina de Família e Comunidade em Brasília: cuidado contínuo, preventivo e individualizado com a Dra. Aclair Dallagranna. Presencial na Asa Sul ou por telemedicina.", home, "index.html", JSONLD)
-    page("sobre.html", "A médica", "Conheça a Dra. Aclair Dallagranna, Médica de Família e Comunidade, médica desde 2010, com formação em envelhecimento saudável e emagrecimento seguro e responsável.", sobre, "sobre.html")
-    page("especialidades.html", "Especialidades", "Medicina de Família, Estilo de Vida, Longevidade, Emagrecimento Saudável, Saúde da Mulher e Medicina Preventiva em Brasília.", especialidades, "especialidades.html")
+    page("index.html", "Início", "Medicina de Família e Comunidade em Brasília: cuidado contínuo, preventivo e individualizado com a Dra. Aclair Dallagranna. Presencial na Asa Sul, domiciliar ou por telemedicina.", home, "index.html", JSONLD)
+    page("sobre.html", "A médica", "Conheça a Dra. Aclair Dallagranna, Médica de Família e Comunidade e Acupunturista, médica desde 2010, com pós-graduação em Envelhecimento Saudável pela PUCRS.", sobre, "sobre.html")
+    page("especialidades.html", "Especialidades", "Medicina Integral (Medicina de Família e Estilo de Vida), Acupuntura Médica, Longevidade, Emagrecimento Saudável, Saúde da Mulher e Medicina Preventiva em Brasília.", especialidades, "especialidades.html")
     for s in SPECS:
         page(f"especialidades/{s['slug']}.html", s["name"], s["short"], spec_page(s), "especialidades.html")
     page("como-funciona.html", "Como funciona", "Do pré-agendamento ao acompanhamento contínuo: como funciona a consulta e a jornada de saúde na Atthis.", como_funciona, "como-funciona.html")
     page("blog.html", "Blog", "Conteúdos sobre prevenção, longevidade, hábitos e qualidade de vida.", blog, "blog.html")
-    page(f"blog/{POSTS[0]['slug']}.html", POSTS[0]["title"], POSTS[0]["excerpt"], artigo, "blog.html")
-    page("faq.html", "Dúvidas frequentes", "Perguntas frequentes sobre consultas, telemedicina, agendamento e reembolso.", faq_page, "faq.html")
+    for slug, (toc, corpo) in ARTIGOS.items():
+        post = next(x for x in POSTS if x["slug"] == slug)
+        page(f"blog/{slug}.html", post["title"], post["excerpt"], artigo(post, toc, corpo), "blog.html")
+    page("faq.html", "Dúvidas frequentes", "Perguntas frequentes sobre consultas, telemedicina, plano de saúde, pagamento e cancelamento.", faq_page, "faq.html")
     page("contato.html", "Contato e agendamento", "Faça o pré-agendamento da sua consulta com a Dra. Aclair Dallagranna. Consultório na Asa Sul, Brasília-DF, e telemedicina.", contato, "contato.html")

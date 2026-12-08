@@ -557,6 +557,15 @@ h1, h2, h3, h4 { margin: 0; font-weight: 300; }
 .pillar__ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--sand-soft); color: var(--olive); margin-bottom: 22px; }
 .pillar h3 { font-size: 1.55rem; margin-bottom: 10px; }
 .pillar p { font-size: .94rem; color: var(--muted); margin: 0; }
+/* bloco "Tecnologia aliada ao cuidado" (Longevidade e Emagrecimento) */
+.tech { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(32px, 5vw, 64px); border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+.tech__head p:last-child { color: var(--muted); margin: 18px 0 0; }
+.tech__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.tech__list li { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: var(--radius); background: var(--sand-soft); }
+.tech__ic { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--olive); }
+.tech__list strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; color: var(--olive-ink); line-height: 1.2; margin-bottom: 4px; }
+.tech__list span:not(.tech__ic) { font-size: .94rem; color: var(--muted); }
+@media (max-width: 920px) { .tech { grid-template-columns: 1fr; } }
 
 .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .value { padding: 34px 28px 30px; border-radius: var(--radius-lg); background: rgba(232, 223, 209, .08); border: 1px solid rgba(232, 223, 209, .16); }
@@ -1076,6 +1085,9 @@ body.booking-open { overflow: hidden; }
 .hero-full__name { font-family: var(--serif); font-weight: 500; font-size: 2.05rem; line-height: 1.02; padding-bottom: 10px; }
 .hero-full__reg, .hero-full__place { padding-top: 14px; font-size: .9rem; }
 .hero-full__reg .sep { display: none; }
+.hero-full__specs { list-style: none; margin: 0; padding: 0; }
+.hero-full__specs li { padding-top: 10px; line-height: 1.35; }
+.hero-full__specs li span { display: block; font-size: .84rem; opacity: .78; }
 
 /* textos do hero nascem visíveis; a entrada só desloca (não dependem da animação para aparecer) */
 .hero-full .line-reveal { overflow: visible; }
@@ -1106,6 +1118,9 @@ body.booking-open { overflow: hidden; }
   .hero-full__reg br { display: none; }
   .hero-full__reg .sep { display: inline; }
   .hero-full__reg, .hero-full__place { padding-top: 4px; }
+  .hero-full__specs li { padding-top: 4px; }
+  .hero-full__specs li span { display: inline; font-size: inherit; }
+  .hero-full__specs li span::before { content: " · "; }
 }
 @media (min-width: 921px) and (max-width: 1180px), (min-width: 921px) and (max-aspect-ratio: 3/2) {
   .hero-full__photo img { object-position: 34% 100%; }

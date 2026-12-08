@@ -252,7 +252,7 @@
     ['Cada história é única.', 'Conte o que motivou a sua busca. Pode escolher mais de uma área.'],
     ['Metas que fazem sentido.', 'Seus objetivos orientam o plano de cuidado, construído junto com você.'],
     ['Um retrato inicial.', 'Informações gerais ajudam a preparar a consulta. Os detalhes ficam para a conversa.'],
-    ['Do seu jeito.', 'Presencial na Asa Sul ou por telemedicina: escolha o formato que cabe na sua rotina.'],
+    ['Do seu jeito.', 'Presencial na Asa Sul, domiciliar ou por telemedicina: escolha o formato que cabe na sua rotina.'],
     ['Quase lá.', 'Revise as informações. Ao enviar, o WhatsApp abre com a mensagem pronta para a equipe.']
   ];
 
@@ -288,7 +288,7 @@
         ['Nome', val('nome')],
         ['WhatsApp', val('telefone')],
         ['E-mail', val('email')],
-        ['Consulta para', para ? (para === 'Mim' ? 'Para mim' : `Para ${para.toLowerCase()}`) + (val('familiar') && para !== 'Mim' ? ` (${val('familiar')})` : '') : ''],
+        ['Consulta para', para ? ({ 'Sou eu': 'Para mim', 'Um familiar': 'Para um familiar', 'Eu e minha família': 'Para mim e minha família' }[para] || para) + (val('familiar') && para !== 'Sou eu' ? ` (${val('familiar')})` : '') : ''],
         ['Áreas de interesse', sel('area').join(', ')],
         ['Objetivos', objetivos.join(', ')],
         ['Faixa etária', one('idade')],
